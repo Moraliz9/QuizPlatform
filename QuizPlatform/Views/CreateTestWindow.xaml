@@ -1,0 +1,52 @@
+﻿<Window x:Class="QuizPlatform.Views.CreateTestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Конструктор тестов" Height="600" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Новый тест" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock Text="Название:"/>
+            <TextBox x:Name="TxtTitle" Height="30" Margin="0,0,0,10"/>
+            <TextBlock Text="Описание:"/>
+            <TextBox x:Name="TxtDescription" Height="30" Margin="0,0,0,10"/>
+            <TextBlock Text="Время на тест (минут):"/>
+            <TextBox x:Name="TxtTime" Height="30" Margin="0,0,0,10"/>
+            <Button Content="Создать тест" Height="35" Background="#2196F3" Foreground="White" Click="BtnCreateTest_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" x:Name="TxtStatus" Foreground="Green" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" Padding="15" Visibility="Collapsed" x:Name="PanelQuestion">
+            <StackPanel>
+                <TextBlock Text="Добавить вопрос" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock Text="Текст вопроса:"/>
+                <TextBox x:Name="TxtQuestion" Height="40" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Варианты ответов (отметьте правильные):" Margin="0,0,0,5"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <CheckBox x:Name="Chk1" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox x:Name="TxtOpt1" Width="400" Height="28"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <CheckBox x:Name="Chk2" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox x:Name="TxtOpt2" Width="400" Height="28"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <CheckBox x:Name="Chk3" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox x:Name="TxtOpt3" Width="400" Height="28"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <CheckBox x:Name="Chk4" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox x:Name="TxtOpt4" Width="400" Height="28"/>
+                </StackPanel>
+                <Button Content="Добавить вопрос" Height="35" Background="#4CAF50" Foreground="White" Click="BtnAddQuestion_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

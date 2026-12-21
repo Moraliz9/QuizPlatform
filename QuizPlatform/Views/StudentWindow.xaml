@@ -1,0 +1,14 @@
+﻿<Window x:Class="QuizPlatform.Views.StudentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кабинет студента" Height="400" Width="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock x:Name="TxtWelcome" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+            <Button Content="Пройти тест" Height="35" Margin="0,0,0,10" Click="BtnTakeTest_Click"/>
+            <Button Content="Мои результаты" Height="35" Margin="0,0,0,10"/>
+            <Button Content="Выйти" Height="35" Background="#F44336" Foreground="White" Click="BtnLogout_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

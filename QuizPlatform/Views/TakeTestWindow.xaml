@@ -1,0 +1,23 @@
+﻿<Window x:Class="QuizPlatform.Views.TakeTestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор теста" Height="400" Width="500"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="Доступные тесты" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+            <ListBox x:Name="LstTests" Height="220" Margin="0,0,0,15">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding Description}" Foreground="Gray"/>
+                            <TextBlock Text="{Binding TimeLimitMinutes, StringFormat='Время: {0} мин'}" Foreground="Gray"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Button Content="Пройти выбранный тест" Height="40" Background="#4CAF50" Foreground="White" FontSize="14" Click="BtnStart_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
