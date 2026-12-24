@@ -1,32 +1,52 @@
 ﻿<Window x:Class="QuizPlatform.Views.TestRunnerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Прохождение теста" Height="500" Width="650"
+        Title="Прохождение теста" Height="560" Width="720"
+        MinHeight="460" MinWidth="600"
+        Background="{StaticResource WindowBg}"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
-            <TextBlock x:Name="TxtTestTitle" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
-            <TextBlock x:Name="TxtTimer" FontSize="18" FontWeight="Bold" Foreground="Red" Margin="30,0,0,0" VerticalAlignment="Center"/>
-        </StackPanel>
+                <Grid Grid.Row="0" Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TxtTestTitle" Style="{StaticResource H1}"/>
+                    <Border Grid.Column="1" Background="#FEF2F2" CornerRadius="8" Padding="14,8">
+                        <TextBlock x:Name="TxtTimer" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource Danger}"/>
+                    </Border>
+                </Grid>
 
-        <TextBlock Grid.Row="1" x:Name="TxtProgress" Foreground="Gray" Margin="0,0,0,10"/>
+                <TextBlock Grid.Row="1" x:Name="TxtProgress" Foreground="{StaticResource TextMuted}"
+                           Margin="0,0,0,16"/>
 
-        <StackPanel Grid.Row="2" Margin="0,0,0,15">
-            <TextBlock x:Name="TxtQuestion" FontSize="16" TextWrapping="Wrap" Margin="0,0,0,15"/>
-            <StackPanel x:Name="PanelOptions"/>
-        </StackPanel>
+                <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="10" Padding="20">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtQuestion" FontSize="16" TextWrapping="Wrap"
+                                   Margin="0,0,0,16"/>
+                        <StackPanel x:Name="PanelOptions"/>
+                    </StackPanel>
+                </Border>
 
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="BtnBack" Content="Назад" Width="100" Height="35" Margin="0,0,10,0" Click="BtnBack_Click"/>
-            <Button x:Name="BtnNext" Content="Далее" Width="100" Height="35" Background="#2196F3" Foreground="White" Click="BtnNext_Click"/>
-            <Button x:Name="BtnFinish" Content="Завершить" Width="120" Height="35" Background="#4CAF50" Foreground="White" Visibility="Collapsed" Click="BtnFinish_Click"/>
-        </StackPanel>
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                    <Button x:Name="BtnBack" Content="Назад" Width="110"
+                            Background="{StaticResource Primary}" Margin="0,0,10,0" Click="BtnBack_Click"/>
+                    <Button x:Name="BtnNext" Content="Далее" Width="110"
+                            Background="{StaticResource Primary}" Click="BtnNext_Click"/>
+                    <Button x:Name="BtnFinish" Content="Завершить" Width="130"
+                            Background="{StaticResource Success}" Visibility="Collapsed" Click="BtnFinish_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

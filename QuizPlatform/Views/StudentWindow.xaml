@@ -1,14 +1,23 @@
 ﻿<Window x:Class="QuizPlatform.Views.StudentWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Кабинет студента" Height="400" Width="600"
+        Title="Кабинет студента" Height="480" Width="480"
+        MinHeight="420" MinWidth="400"
+        Background="{StaticResource WindowBg}"
         WindowStartupLocation="CenterScreen">
-    <Grid Margin="20">
-        <StackPanel>
-            <TextBlock x:Name="TxtWelcome" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
-            <Button Content="Пройти тест" Height="35" Margin="0,0,0,10" Click="BtnTakeTest_Click"/>
-            <Button Content="Мои результаты" Height="35" Margin="0,0,0,10"/>
-            <Button Content="Выйти" Height="35" Background="#F44336" Foreground="White" Click="BtnLogout_Click"/>
-        </StackPanel>
+    <Grid>
+        <Border Style="{StaticResource Card}" MaxWidth="400"
+                VerticalAlignment="Center" HorizontalAlignment="Center"
+                Margin="20">
+            <StackPanel>
+                <TextBlock x:Name="TxtWelcome" Style="{StaticResource H1}" Margin="0,0,0,20"/>
+                <Button Content="Пройти тест" Background="{StaticResource Primary}"
+                        Margin="0,0,0,12" Click="BtnTakeTest_Click"/>
+                <Button Content="Мои результаты" Background="{StaticResource Success}"
+                        Margin="0,0,0,12" Click="BtnResults_Click"/>
+                <Button Content="Выйти" Background="{StaticResource Danger}"
+                        Margin="0,8,0,0" Click="BtnLogout_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

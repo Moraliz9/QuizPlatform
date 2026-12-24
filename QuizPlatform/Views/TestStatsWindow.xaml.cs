@@ -58,10 +58,7 @@ namespace QuizPlatform.Views
                 double avg = rows.Average(r => (double)r.Score);
                 int max = rows.Max(r => r.Score);
                 int min = rows.Min(r => r.Score);
-                TxtSummary.Text = "Попыток: " + rows.Count +
-                                  "   |   Средний балл: " + avg.ToString("0.0") +
-                                  "   |   Макс: " + max +
-                                  "   |   Мин: " + min;
+                TxtSummary.Text = "Попыток: " + rows.Count + "   |   Средний балл: " + avg.ToString("0.0") + "   |   Макс: " + max + "   |   Мин: " + min;
             }
             else
             {
@@ -74,6 +71,24 @@ namespace QuizPlatform.Views
             var teacherWindow = new TeacherWindow(_currentUser);
             teacherWindow.Show();
             this.Close();
+        }
+
+        private void BtnExport_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog();
+            dialog.Filter = "CSV (Excel)|*.csv";
+            dialog.FileName = "test_stats.csv";
+            if (dialog.ShowDialog() == true)
+            {
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine("Студент;Начало;Балл");
+                foreach (var row in (List<TestStatRow>)GridAttempts.ItemsSource)
+                {
+                    sb.AppendLine(row.Username + ";" + row.StartTime.ToString("dd.MM.yyyy HH:mm") + ";" + row.Score);
+                }
+                System.IO.File.WriteAllText(dialog.FileName, sb.ToString(), System.Text.Encoding.UTF8);
+                MessageBox.Show("Файл сохранён. Откройте его в Excel.", "Экспорт", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
     }
 }

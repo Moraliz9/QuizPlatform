@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -15,6 +16,8 @@ namespace QuizPlatform.Views
         private readonly Test _test;
         private readonly List<Question> _questions;
         private readonly Dictionary<int, int> _selectedAnswers = new Dictionary<int, int>();
+        private readonly Dictionary<int, List<int>> _selectedMultiAnswers = new Dictionary<int, List<int>>();
+        private readonly Dictionary<int, string> _selectedOpenAnswers = new Dictionary<int, string>();
         private int _currentIndex = 0;
         private int _attemptId = 0;
         private int _remainingSeconds = 0;
@@ -73,21 +76,55 @@ namespace QuizPlatform.Views
             PanelOptions.Children.Clear();
 
             List<Option> options = _repository.GetOptions(q.Id);
-            int selectedId;
-            _selectedAnswers.TryGetValue(q.Id, out selectedId);
 
-            foreach (Option opt in options)
+            if (q.QuestionType == "Open")
             {
-                RadioButton rb = new RadioButton();
-                rb.Content = opt.Text;
-                rb.Margin = new Thickness(0, 5, 0, 5);
-                rb.Tag = opt.Id;
-                rb.GroupName = "options";
-                if (opt.Id == selectedId)
+                TextBox tb = new TextBox();
+                tb.Height = 80;
+                tb.TextWrapping = TextWrapping.Wrap;
+                tb.Padding = new Thickness(10);
+                tb.AcceptsReturn = true;
+                string prev;
+                if (_selectedOpenAnswers.TryGetValue(q.Id, out prev))
                 {
-                    rb.IsChecked = true;
+                    tb.Text = prev;
                 }
-                PanelOptions.Children.Add(rb);
+                PanelOptions.Children.Add(tb);
+            }
+            else if (q.QuestionType == "Multiple")
+            {
+                List<int> prevSelected;
+                _selectedMultiAnswers.TryGetValue(q.Id, out prevSelected);
+                if (prevSelected == null) prevSelected = new List<int>();
+
+                foreach (Option opt in options)
+                {
+                    CheckBox cb = new CheckBox();
+                    cb.Content = opt.Text;
+                    cb.Margin = new Thickness(0, 5, 0, 5);
+                    cb.Tag = opt.Id;
+                    cb.IsChecked = prevSelected.Contains(opt.Id);
+                    PanelOptions.Children.Add(cb);
+                }
+            }
+            else
+            {
+                int selectedId;
+                _selectedAnswers.TryGetValue(q.Id, out selectedId);
+
+                foreach (Option opt in options)
+                {
+                    RadioButton rb = new RadioButton();
+                    rb.Content = opt.Text;
+                    rb.Margin = new Thickness(0, 5, 0, 5);
+                    rb.Tag = opt.Id;
+                    rb.GroupName = "options";
+                    if (opt.Id == selectedId)
+                    {
+                        rb.IsChecked = true;
+                    }
+                    PanelOptions.Children.Add(rb);
+                }
             }
 
             BtnBack.Visibility = _currentIndex == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -108,12 +145,51 @@ namespace QuizPlatform.Views
             return -1;
         }
 
+        private List<int> GetSelectedOptionIds()
+        {
+            var result = new List<int>();
+            foreach (UIElement child in PanelOptions.Children)
+            {
+                CheckBox cb = child as CheckBox;
+                if (cb != null && cb.IsChecked == true)
+                {
+                    result.Add((int)cb.Tag);
+                }
+            }
+            return result;
+        }
+
+        private string GetOpenAnswer()
+        {
+            foreach (UIElement child in PanelOptions.Children)
+            {
+                TextBox tb = child as TextBox;
+                if (tb != null)
+                {
+                    return tb.Text;
+                }
+            }
+            return "";
+        }
+
         private void SaveCurrentAnswer()
         {
-            int selected = GetSelectedOptionId();
-            if (selected != -1)
+            Question q = _questions[_currentIndex];
+            if (q.QuestionType == "Open")
             {
-                _selectedAnswers[_questions[_currentIndex].Id] = selected;
+                _selectedOpenAnswers[q.Id] = GetOpenAnswer();
+            }
+            else if (q.QuestionType == "Multiple")
+            {
+                _selectedMultiAnswers[q.Id] = GetSelectedOptionIds();
+            }
+            else
+            {
+                int selected = GetSelectedOptionId();
+                if (selected != -1)
+                {
+                    _selectedAnswers[q.Id] = selected;
+                }
             }
         }
 
@@ -147,21 +223,69 @@ namespace QuizPlatform.Views
         {
             _timer.Stop();
             int score = 0;
+            int maxScore = 0;
+
             foreach (Question q in _questions)
             {
-                int selected;
-                if (_selectedAnswers.TryGetValue(q.Id, out selected))
+                maxScore += q.Score;
+
+                if (q.QuestionType == "Open")
                 {
-                    _repository.SaveAnswer(_attemptId, q.Id, selected);
-                    if (_repository.IsAnswerCorrect(q.Id, selected))
+                    string userAnswer = "";
+                    if (_selectedOpenAnswers.TryGetValue(q.Id, out userAnswer))
                     {
-                        score++;
+                        var options = _repository.GetOptions(q.Id);
+                        string correctAnswer = options.FirstOrDefault()?.Text?.Trim().ToLower() ?? "";
+                        if (userAnswer.Trim().ToLower() == correctAnswer)
+                        {
+                            score += q.Score;
+                            _repository.SaveAnswer(_attemptId, q.Id, options.FirstOrDefault()?.Id ?? 0);
+                        }
+                        else
+                        {
+                            _repository.SaveAnswer(_attemptId, q.Id, 0);
+                        }
+                    }
+                }
+                else if (q.QuestionType == "Multiple")
+                {
+                    List<int> selected;
+                    _selectedMultiAnswers.TryGetValue(q.Id, out selected);
+                    if (selected == null) selected = new List<int>();
+
+                    var options = _repository.GetOptions(q.Id);
+                    var correctIds = options.Where(o => o.IsCorrect).Select(o => o.Id).ToList();
+
+                    bool allCorrect = selected.Count == correctIds.Count &&
+                                      selected.All(id => correctIds.Contains(id));
+
+                    if (allCorrect)
+                    {
+                        score += q.Score;
+                    }
+
+                    foreach (int selId in selected)
+                    {
+                        _repository.SaveAnswer(_attemptId, q.Id, selId);
+                    }
+                }
+                else
+                {
+                    int selected;
+                    if (_selectedAnswers.TryGetValue(q.Id, out selected))
+                    {
+                        _repository.SaveAnswer(_attemptId, q.Id, selected);
+                        if (_repository.IsAnswerCorrect(q.Id, selected))
+                        {
+                            score += q.Score;
+                        }
                     }
                 }
             }
+
             _repository.FinishAttempt(_attemptId, score);
 
-            MessageBox.Show("Результат: " + score + " из " + _questions.Count,
+            MessageBox.Show("Результат: " + score + " из " + maxScore,
                             "Тест завершён", MessageBoxButton.OK, MessageBoxImage.Information);
 
             var studentWindow = new StudentWindow(_currentUser);

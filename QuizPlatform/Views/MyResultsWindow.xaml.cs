@@ -55,6 +55,24 @@ namespace QuizPlatform.Views
             }
         }
 
+        private void BtnExport_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog();
+            dialog.Filter = "CSV (Excel)|*.csv";
+            dialog.FileName = "my_results.csv";
+            if (dialog.ShowDialog() == true)
+            {
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine("Тест;Начало;Балл");
+                foreach (var row in (List<MyResultRow>)GridAttempts.ItemsSource)
+                {
+                    sb.AppendLine(row.TestTitle + ";" + row.StartTime.ToString("dd.MM.yyyy HH:mm") + ";" + row.Score);
+                }
+                System.IO.File.WriteAllText(dialog.FileName, sb.ToString(), System.Text.Encoding.UTF8);
+                MessageBox.Show("Файл сохранён. Откройте его в Excel.", "Экспорт", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             var studentWindow = new StudentWindow(_currentUser);

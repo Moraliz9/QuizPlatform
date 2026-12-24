@@ -20,6 +20,13 @@ namespace QuizPlatform.Views
             window.Show();
         }
 
+        private void BtnTestList_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new TestListWindow(_currentUser);
+            window.Show();
+            this.Close();
+        }
+
         private void BtnStats_Click(object sender, RoutedEventArgs e)
         {
             var window = new TestStatsWindow(_currentUser);

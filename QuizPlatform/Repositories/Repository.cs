@@ -69,7 +69,7 @@ namespace QuizPlatform.Repositories
             {
                 conn.Open();
                 var cmd = conn.CreateCommand();
-                cmd.CommandText = "SELECT Id, TestId, Text, QuestionType FROM Questions WHERE TestId = $tid";
+                cmd.CommandText = "SELECT Id, TestId, Text, QuestionType, Score FROM Questions WHERE TestId = $tid";
                 cmd.Parameters.AddWithValue("$tid", testId);
                 using (var r = cmd.ExecuteReader())
                 {
@@ -80,7 +80,8 @@ namespace QuizPlatform.Repositories
                             Id = r.GetInt32(0),
                             TestId = r.GetInt32(1),
                             Text = r.GetString(2),
-                            QuestionType = r.GetString(3)
+                            QuestionType = r.GetString(3),
+                            Score = r.GetInt32(4)
                         });
                     }
                 }
@@ -227,16 +228,17 @@ namespace QuizPlatform.Repositories
             }
         }
 
-        public int CreateQuestion(int testId, string text, string type)
+        public int CreateQuestion(int testId, string text, string questionType, int score = 1)
         {
             using (var conn = new SQLiteConnection(_connectionString))
             {
                 conn.Open();
                 var cmd = conn.CreateCommand();
-                cmd.CommandText = "INSERT INTO Questions (TestId, Text, QuestionType) VALUES ($t, $x, $y); SELECT last_insert_rowid();";
-                cmd.Parameters.AddWithValue("$t", testId);
-                cmd.Parameters.AddWithValue("$x", text);
-                cmd.Parameters.AddWithValue("$y", type);
+                cmd.CommandText = "INSERT INTO Questions (TestId, Text, QuestionType, Score) VALUES ($tid, $text, $type, $score); SELECT last_insert_rowid();";
+                cmd.Parameters.AddWithValue("$tid", testId);
+                cmd.Parameters.AddWithValue("$text", text);
+                cmd.Parameters.AddWithValue("$type", questionType);
+                cmd.Parameters.AddWithValue("$score", score);
                 return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }

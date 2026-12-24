@@ -42,11 +42,14 @@ namespace QuizPlatform.Data
                     TimeLimitMinutes INTEGER NOT NULL,
                     CreatedByUserId INTEGER NOT NULL
                 );
+                cmd.CommandText = @
                 CREATE TABLE IF NOT EXISTS Questions (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    TestId INTEGER NOT NULL,
-                    Text TEXT NOT NULL,
-                    QuestionType TEXT NOT NULL
+                    TestId INTEGER,
+                    Text TEXT,
+                    QuestionType TEXT,
+                    Score INTEGER DEFAULT 1,
+                    FOREIGN KEY (TestId) REFERENCES Tests(Id)
                 );
                 CREATE TABLE IF NOT EXISTS Options (
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,

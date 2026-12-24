@@ -1,0 +1,31 @@
+﻿<Window x:Class="QuizPlatform.Views.TestListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Список тестов" Height="520" Width="680"
+        MinHeight="420" MinWidth="560"
+        Background="{StaticResource WindowBg}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Список тестов" Style="{StaticResource H1}" Margin="0,0,0,16"/>
+                <DataGrid Grid.Row="1" x:Name="GridTests" AutoGenerateColumns="False" IsReadOnly="True"
+                          Margin="0,0,0,16">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+                        <DataGridTextColumn Header="Время (мин)" Binding="{Binding TimeLimitMinutes}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Grid.Row="2" Content="Назад" Width="120" HorizontalAlignment="Right"
+                        Background="{StaticResource Primary}" Click="BtnBack_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
